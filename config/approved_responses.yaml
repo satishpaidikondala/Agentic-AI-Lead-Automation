@@ -1,0 +1,48 @@
+company_name: "Prewise Tech Services"
+booking_platforms:
+  - "Google Meet"
+  - "Microsoft Teams"
+
+approved_services:
+  - "Custom Web & Mobile Application Development"
+  - "AI Workflow & Agentic Automation"
+  - "Cloud Architecture, DevOps & Integrations"
+  - "Data Engineering & Analytics Dashboards"
+
+approved_consultation_slots:
+  - "Tomorrow 11:00 AM IST (Google Meet / MS Teams)"
+  - "Tomorrow 04:00 PM IST (Google Meet / MS Teams)"
+  - "Day After Tomorrow 11:30 AM IST (Google Meet / MS Teams)"
+
+booking_link_placeholder: "https://meet.prewise.example/book-consult"
+
+templates:
+  hot_booking: |
+    Hi {{ name }}, thank you for reaching out to Prewise regarding {{ need }}.
+    We would love to schedule a 30-minute discovery consultation with our solutions lead on {{ platform }}.
+    Available slots:
+    - {{ slot_1 }}
+    - {{ slot_2 }}
+    - {{ slot_3 }}
+    Please reply with your preferred slot (or share your email if you'd like the calendar invite sent directly).
+    {% if clarifying_question %}Also, quick question so we prepare well: {{ clarifying_question }}{% endif %}
+
+  warm_followup: |
+    Hi {{ name }}, thanks for contacting Prewise about {{ need }}.
+    To share the most relevant case studies and next steps, could you help with {{ questions_inline }}?
+    Once confirmed, we can set up a brief introductory call on Google Meet or Microsoft Teams.
+
+  cold_nurture: |
+    Hi {{ name }}, thank you for connecting with Prewise!
+    We've shared your note with our resource desk. Meanwhile, feel free to explore our engineering & AI workflow guides on our website, and reach out anytime you have an active project scope.
+
+  human_handover_ack: |
+    Hi {{ name }}, thank you for your message. I've routed your note directly to a senior team member at Prewise who will review and follow up with you personally shortly.
+
+  opt_out_notice: |
+    You have been opted out of automated messages from Prewise. No further automated follow-ups will be sent.
+
+forbidden_patterns:
+  - '(?i)\b(guaranteed|100% guarantee|free of cost|zero cost)\b'
+  - '(?i)(\$|₹|INR|USD|Rs\.?)\s*\d+'
+  - '(?i)\b\d+\s*(%|percent)\s*(discount|off)\b'
