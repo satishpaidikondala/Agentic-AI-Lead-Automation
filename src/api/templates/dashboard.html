@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prewise — Agentic AI Lead Automation</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --panel-alt: #19223b;
+      --border: #273355;
+      --text: #e6ecff;
+      --muted: #93a3c7;
+      --accent: #5b8cff;
+      --hot: #ff5d6c;
+      --warm: #ffb020;
+      --cold: #4ea8de;
+      --green: #2ad18b;
+      --purple: #a678ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
+    .brand small { color: var(--muted); font-size: 12px; }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 1080px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .stats {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    .stat-card .label { font-size: 12px; color: var(--muted); }
+    .stat-card .val { font-size: 24px; font-weight: 700; margin-top: 4px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 15px; color: #fff; }
+    .preset-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    button {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.15s border-color, 0.15s background;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      width: 100%;
+      padding: 10px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    select, textarea, input {
+      width: 100%;
+      background: #0d1426;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    textarea { min-height: 190px; resize: vertical; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    tr:hover td { background: rgba(91, 140, 255, 0.06); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-Hot { background: rgba(255, 93, 108, 0.18); color: var(--hot); border: 1px solid rgba(255, 93, 108, 0.4); }
+    .badge-Warm { background: rgba(255, 176, 32, 0.18); color: var(--warm); border: 1px solid rgba(255, 176, 32, 0.4); }
+    .badge-Cold { background: rgba(78, 168, 222, 0.18); color: var(--cold); border: 1px solid rgba(78, 168, 222, 0.4); }
+    .badge-status { background: rgba(166, 120, 255, 0.16); color: #d1baff; border: 1px solid rgba(166, 120, 255, 0.35); }
+    .badge-ok { background: rgba(42, 209, 139, 0.18); color: var(--green); }
+    .result-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #0d1426;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      max-height: 360px;
+      overflow: auto;
+    }
+    .msg-preview {
+      white-space: pre-wrap;
+      background: #141d35;
+      padding: 10px;
+      border-radius: 6px;
+      border-left: 3px solid var(--green);
+      margin-top: 6px;
+      font-size: 12px;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.78);
+      z-index: 50;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+    .modal-inner {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Prewise Agentic Lead Automation</h1>
+      <small>Capture → Guard → Qualify → Deduplicate → Score → Route / Hand Over</small>
+    </div>
+    <div class="pill-row">
+      <span class="pill">LLM Provider: <strong>{{ provider }}</strong></span>
+      <span class="pill">Prompt: <strong>{{ prompt_version }}</strong></span>
+      <span class="pill">Mode: <strong>CRM + Audit + Guardrails</strong></span>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="stats" id="stats-bar">
+      <div class="stat-card"><div class="label">Total Leads</div><div class="val" id="m-total">0</div></div>
+      <div class="stat-card"><div class="label">Hot Leads</div><div class="val" style="color:var(--hot)" id="m-hot">0</div></div>
+      <div class="stat-card"><div class="label">Warm Leads</div><div class="val" style="color:var(--warm)" id="m-warm">0</div></div>
+      <div class="stat-card"><div class="label">Cold Leads</div><div class="val" style="color:var(--cold)" id="m-cold">0</div></div>
+      <div class="stat-card"><div class="label">Human Handovers</div><div class="val" style="color:var(--purple)" id="m-handover">0</div></div>
+      <div class="stat-card"><div class="label">Audit Logs</div><div class="val" style="color:var(--green)" id="m-audit">0</div></div>
+      <div class="stat-card"><div class="label">Open Errors</div><div class="val" id="m-errors">0</div></div>
+    </section>
+
+    <aside class="card">
+      <h2>Webhook Simulator</h2>
+      <div class="preset-grid">
+        <button onclick="loadPreset('hot_website')">Hot (Website)</button>
+        <button onclick="loadPreset('warm_instagram')">Warm (IG DM)</button>
+        <button onclick="loadPreset('cold_instagram')">Cold (Student)</button>
+        <button onclick="loadPreset('adversarial_injection')">Adversarial Injection</button>
+        <button onclick="loadPreset('hinglish_hot')">Hinglish Hot (IG)</button>
+        <button onclick="loadDuplicateTest()">Cross-Channel Dup</button>
+      </div>
+      <label class="muted">Inbound Channel</label>
+      <select id="sim-channel">
+        <option value="website">website</option>
+        <option value="instagram">instagram</option>
+      </select>
+      <label class="muted">Raw Webhook JSON Payload</label>
+      <textarea id="sim-payload"></textarea>
+      <button class="primary" onclick="sendWebhook()">Send Inbound Lead Through Pipeline</button>
+      <div class="result-box" id="sim-result" style="display:none;"></div>
+    </aside>
+
+    <main class="card">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-leads" onclick="switchTab('leads')">CRM Leads</button>
+        <button class="tab-btn" id="tab-audit" onclick="switchTab('audit')">Audit Logs (PII Masked)</button>
+        <button class="tab-btn" id="tab-errors" onclick="switchTab('errors')">Error Queue</button>
+        <button style="margin-left:auto" onclick="refreshAll()">Refresh</button>
+      </div>
+
+      <div id="view-leads">
+        <table>
+          <thead>
+            <tr>
+              <th>Lead</th>
+              <th>Channels</th>
+              <th>Need / Budget / Timeline</th>
+              <th>Score (Conf)</th>
+              <th>Status / Owner</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="leads-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="view-audit" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Model / Prompt</th>
+              <th>Decision / Action</th>
+              <th>Guardrails</th>
+              <th>Masked Input</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="view-errors" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Stage</th>
+              <th>Error Type</th>
+              <th>Message</th>
+              <th>Attempts</th>
+            </tr>
+          </thead>
+          <tbody id="errors-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="lead-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-inner" id="lead-modal-body"></div>
+  </div>
+
+  <script>
+    const SAMPLES = {{ samples_json | safe }};
+
+    function loadPreset(key) {
+      const item = SAMPLES[key];
+      if (!item) return;
+      document.getElementById('sim-channel').value = item.channel;
+      document.getElementById('sim-payload').value = JSON.stringify(item.payload, null, 2);
+    }
+
+    function loadDuplicateTest() {
+      document.getElementById('sim-channel').value = 'instagram';
+      document.getElementById('sim-payload').value = JSON.stringify({
+        event_id: 'demo_dup_ig_' + Date.now(),
+        event_type: 'dm',
+        sender_id: 'igsid_ananya_dup',
+        username: 'ananya_cto',
+        full_name: 'Ananya Rao',
+        message: 'Hi! Also messaging on Instagram, my email is ananya.rao@finpulse.example. Ready to book the Meet call.'
+      }, null, 2);
+    }
+
+    async function sendWebhook() {
+      const channel = document.getElementById('sim-channel').value;
+      const box = document.getElementById('sim-result');
+      box.style.display = 'block';
+      box.innerHTML = '<span class="muted">Running Capture → Guard → Qualify → Score → Route...</span>';
+      try {
+        const payload = JSON.parse(document.getElementById('sim-payload').value);
+        const resp = await fetch('/api/simulate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ channel, payload })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || 'Request failed');
+
+        const score = data.lead.score || {};
+        const routing = data.routing || {};
+        box.innerHTML = `
+          <div>
+            <strong>Lead ID:</strong> ${data.lead.id}
+            ${data.duplicate_event ? '<span class="badge badge-status">IDEMPOTENT REPLAY</span>' : ''}
+            ${data.merged_existing_lead ? '<span class="badge badge-ok">DEDUP MERGED</span>' : ''}
+          </div>
+          <div style="margin-top:6px;">
+            <strong>Score:</strong> <span class="badge badge-${score.label || 'Cold'}">${score.label || 'N/A'} (${score.confidence ?? '-'})</span>
+            &nbsp; <strong>Status:</strong> <span class="badge badge-status">${data.lead.status}</span>
+            &nbsp; <strong>Route:</strong> <code>${routing.action_type}</code>
+          </div>
+          <div class="muted" style="margin-top:6px;">
+            <strong>Reason:</strong> ${score.reason || routing.blocked_reason || routing.handover_reason || 'N/A'}<br/>
+            <strong>Guardrail Flags:</strong> ${(data.guardrail_flags && data.guardrail_flags.length) ? data.guardrail_flags.join(', ') : 'None'} |
+            <strong>Latency:</strong> ${data.latency_ms} ms
+          </div>
+          ${routing.message_text ? `<div class="msg-preview">${routing.message_text}</div>` : ''}
+        `;
+        await refreshAll();
+      } catch (err) {
+        box.innerHTML = `<span style="color:var(--hot)">Error: ${err.message}</span>`;
+      }
+    }
+
+    function switchTab(tab) {
+      for (const t of ['leads', 'audit', 'errors']) {
+        document.getElementById('view-' + t).style.display = (t === tab) ? 'block' : 'none';
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+      }
+    }
+
+    async function refreshAll() {
+      const [metrics, leads, audits, errs] = await Promise.all([
+        fetch('/api/metrics').then(r => r.json()),
+        fetch('/api/leads').then(r => r.json()),
+        fetch('/api/audit-logs').then(r => r.json()),
+        fetch('/api/errors').then(r => r.json()),
+      ]);
+
+      document.getElementById('m-total').textContent = metrics.total_leads;
+      document.getElementById('m-hot').textContent = metrics.scores.Hot || 0;
+      document.getElementById('m-warm').textContent = metrics.scores.Warm || 0;
+      document.getElementById('m-cold').textContent = metrics.scores.Cold || 0;
+      document.getElementById('m-handover').textContent = metrics.statuses['Handed Over'] || 0;
+      document.getElementById('m-audit').textContent = metrics.audit_log_count;
+      document.getElementById('m-errors').textContent = metrics.error_queue_open;
+
+      const leadsTb = document.getElementById('leads-tbody');
+      leadsTb.innerHTML = leads.map(l => {
+        const q = l.extracted_fields || {};
+        const s = l.score || {};
+        return `
+          <tr>
+            <td>
+              <strong>${l.contact.name || l.contact.instagram_handle || 'Unknown'}</strong><br/>
+              <span class="muted">${l.contact.email || l.contact.phone || l.contact.instagram_handle || l.id}</span>
+            </td>
+            <td><span class="muted">${(l.sources_seen || [l.source]).join(', ')}</span></td>
+            <td>
+              <div>${q.need || '<span class="muted">No need extracted</span>'}</div>
+              <span class="muted">Budget: ${q.budget || '-'} | Timeline: ${q.timeline || '-'}</span>
+            </td>
+            <td>
+              ${s.label ? `<span class="badge badge-${s.label}">${s.label} (${s.confidence})</span>` : '<span class="muted">-</span>'}
+            </td>
+            <td>
+              <span class="badge badge-status">${l.status}</span><br/>
+              <span class="muted">Owner: ${l.owner} | Msgs: ${l.automated_messages_sent}</span>
+            </td>
+            <td>
+              <button onclick="inspectLead('${l.id}')">Inspect</button>
+              ${(s.label === 'Hot' && l.status === 'Follow-up Sent') ? `<button onclick="quickBook('${l.id}')">Confirm Meet</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="6" class="muted">No leads captured yet. Use the simulator on the left to send a lead!</td></tr>';
+
+      document.getElementById('audit-tbody').innerHTML = audits.map(a => `
+        <tr>
+          <td class="muted">${a.created_at.slice(11, 19)}Z</td>
+          <td><code>${a.model_name}</code><br/><span class="muted">${a.prompt_version}</span></td>
+          <td><strong>${a.decision}</strong><br/><span class="muted">${a.action_taken} (${a.latency_ms}ms)</span></td>
+          <td>${(a.guardrail_flags && a.guardrail_flags.length) ? `<span class="badge badge-Hot">${a.guardrail_flags.join(', ')}</span>` : '<span class="muted">clean</span>'}</td>
+          <td><pre>${JSON.stringify(a.masked_input)}</pre></td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" class="muted">No audit logs yet.</td></tr>';
+
+      document.getElementById('errors-tbody').innerHTML = errs.map(e => `
+        <tr>
+          <td class="muted">${e.created_at.slice(11, 19)}Z</td>
+          <td>${e.stage}</td>
+          <td><code>${e.error_type}</code></td>
+          <td>${e.error_message}</td>
+          <td>${e.attempts}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" class="muted">Error queue is empty.</td></tr>';
+    }
+
+    async function quickBook(leadId) {
+      await fetch(`/api/leads/${leadId}/book`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slot: 'Tomorrow 11:00 AM IST', platform: 'Google Meet' })
+      });
+      await refreshAll();
+    }
+
+    async function inspectLead(leadId) {
+      const l = await fetch(`/api/leads/${leadId}`).then(r => r.json());
+      const body = document.getElementById('lead-modal-body');
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="margin:0;">Lead ${l.id}</h2>
+          <button onclick="closeModal()">Close</button>
+        </div>
+        <p class="muted">Status: <strong>${l.status}</strong> | Owner: <strong>${l.owner}</strong> | Handover Reason: ${l.handover_reason || 'None'}</p>
+        <h3>Extracted Qualification</h3>
+        <pre class="result-box">${JSON.stringify(l.extracted_fields, null, 2)}</pre>
+        <h3>Score & Signals</h3>
+        <pre class="result-box">${JSON.stringify(l.score, null, 2)}</pre>
+        <h3>Activity History</h3>
+        <pre class="result-box">${JSON.stringify(l.activity_history, null, 2)}</pre>
+        <h3 style="margin-top:14px;">Human Review / Feedback Loop</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <select id="fb-label">
+            <option value="">Keep current score</option>
+            <option value="Hot">Override: Hot</option>
+            <option value="Warm">Override: Warm</option>
+            <option value="Cold">Override: Cold</option>
+          </select>
+          <select id="fb-status">
+            <option value="">Keep status (${l.status})</option>
+            <option value="Booked">Booked</option>
+            <option value="Follow-up Sent">Follow-up Sent</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+        <input id="fb-notes" placeholder="Reviewer notes..." />
+        <button class="primary" onclick="submitFeedback('${l.id}')">Save Human Feedback</button>
+      `;
+      document.getElementById('lead-modal').style.display = 'flex';
+    }
+
+    async function submitFeedback(leadId) {
+      const label = document.getElementById('fb-label').value || null;
+      const status = document.getElementById('fb-status').value || null;
+      const notes = document.getElementById('fb-notes').value || '';
+      await fetch(`/api/leads/${leadId}/feedback`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ corrected_label: label, new_status: status, notes })
+      });
+      closeModal();
+      await refreshAll();
+    }
+
+    function closeModal() {
+      document.getElementById('lead-modal').style.display = 'none';
+    }
+
+    loadPreset('hot_website');
+    refreshAll();
+  </script>
+</body>
+</html>
