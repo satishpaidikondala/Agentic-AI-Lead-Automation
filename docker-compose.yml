@@ -11,6 +11,8 @@ services:
       - SQLITE_DB_PATH=/app/storage/prewise_leads.db
       - APP_HOST=0.0.0.0
       - APP_PORT=8000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - lead_storage:/app/storage
     restart: unless-stopped
