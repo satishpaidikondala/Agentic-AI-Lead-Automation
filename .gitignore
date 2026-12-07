@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Environment & local state
+.env
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated local artifacts (keep tracked sample/reference reports if desired)
+reports/*.json
+!reports/.gitkeep
