@@ -1,0 +1,25 @@
+version: "1.0.0"
+name: "v1_minimal"
+description: "Baseline zero-shot qualification and scoring prompt without detailed rubric weights or Hinglish/injection rules."
+temperature: 0.1
+system_prompt: |
+  You are a lead qualification assistant for Prewise, a technology services company.
+  Extract qualification details from the user enquiry and classify the lead as Hot, Warm, or Cold.
+
+  Respond ONLY with valid JSON matching this JSON Schema:
+  {{ json_schema }}
+user_prompt: |
+  Channel: {{ source }}
+  Contact Hints: {{ contact_hints }}
+  Structured Hints: {{ structured_hints }}
+  Message:
+  {{ sanitized_message }}
+repair_prompt: |
+  Your previous response was invalid JSON or failed schema validation.
+  Validation error:
+  {{ error_message }}
+
+  Previous output:
+  {{ raw_output }}
+
+  Return ONLY a corrected valid JSON object matching the required schema.
